@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="bg-image"></div>
+  <div class="container">
+    <button class="open-btn" onclick="openLogin()">
+      LOGIN <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Login Overlay -->
+  <div class="overlay" id="overlay-login">
+    <div class="form-box" id="login-box">
+      <span class="close-btn" onclick="closeLogin()">×</span>
+      <h2>LOGIN</h2>
+      <input type="text" placeholder="Username or Email">
+      <input type="password" placeholder="Password">
+      <button>LOGIN</button>
+      <p class="forgot"><a href="#">Forgot Password?</a></p>
+      <p class="register">Don't have an account? <a href="#" onclick="switchToRegister()">Register</a></p>
+      <hr style="margin: 20px 0; border: 0.5px solid rgba(255,255,255,0.3);">
+      <p>Or login with</p>
+      <div class="social-btns">
+        <button class="google">Google</button>
+        <button class="twitter">Twitter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Overlay -->
+  <div class="overlay" id="overlay-register">
+    <div class="form-box" id="register-box">
+      <span class="close-btn" onclick="closeRegister()">×</span>
+      <h2>REGISTER</h2>
+      <input type="text" placeholder="Full Name">
+      <input type="text" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <input type="password" placeholder="Confirm Password">
+      <button>REGISTER</button>
+      <p class="register">Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Open/Close Login
+    function openLogin() {
+      const overlay = document.getElementById("overlay-login");
+      overlay.style.display = "flex";
+      setTimeout(() => overlay.classList.add("show"), 50);
+    }
+    function closeLogin() {
+      const overlay = document.getElementById("overlay-login");
+      overlay.classList.remove("show");
+      setTimeout(() => overlay.style.display = "none", 400);
+    }
+
+    // Open/Close Register
+    function openRegister() {
+      const overlay = document.getElementById("overlay-register");
+      overlay.style.display = "flex";
+      setTimeout(() => overlay.classList.add("show"), 50);
+    }
+    function closeRegister() {
+      const overlay = document.getElementById("overlay-register");
+      overlay.classList.remove("show");
+      setTimeout(() => overlay.style.display = "none", 400);
+    }
+
+    // Switch between Login/Register
+    function switchToRegister() {
+      closeLogin();
+      setTimeout(openRegister, 450); 
+    }
+    function switchToLogin() {
+      closeRegister();
+      setTimeout(openLogin, 450);
+    }
+  </script>
+
+</body>
+</html>
